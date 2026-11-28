@@ -239,7 +239,7 @@
         return "Not recorded";
       }
       var unit = quantity.unit || quantity.code || "";
-      return String(quantity.value) + (unit ? " " + unit : "");
+      return escapeHtml(String(quantity.value)) + (unit ? " " + escapeHtml(unit) : "");
     }
 
     // Reads effectiveDateTime or issued and appends the date to the displayed result.
@@ -308,7 +308,7 @@
         return "Not recorded";
       }
       var unit = quantity.unit || quantity.code || "";
-      return String(quantity.value) + (unit ? " " + unit : "");
+      return escapeHtml(String(quantity.value)) + (unit ? " " + escapeHtml(unit) : "");
     }
 
     // Renders the four requested results from Observation resources and their quantity/date fields.
