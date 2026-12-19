@@ -340,14 +340,29 @@
         result.entry = entries.map(function (item) { return { reference: item.fullUrl }; });
       } else if (failed) {
         result.emptyReason = emptyReason("unavailable", "Unavailable");
+        result.text = narrative("Could not be loaded from the patient's record.");
       } else {
         result.emptyReason = { text: "No information available" };
+        result.text = narrative("No information available in the patient's record.");
       }
       return result;
     }
 
     function withheldSection(title, code) {
-      return { title: title, code: loinc(code, title), emptyReason: emptyReason("withheld", "Information Withheld") };
+      return {
+        title: title,
+        code: loinc(code, title),
+        text: narrative("Not shared: the patient chose not to include this section."),
+        emptyReason: emptyReason("withheld", "Information Withheld")
+      };
+    }
+
+    // Human-readable text for a section, so viewers show the reason in words.
+    function narrative(message) {
+      return {
+        status: "generated",
+        div: '<div xmlns="http://www.w3.org/1999/xhtml"><p>' + message + "</p></div>"
+      };
     }
 
     function emptyReason(code, display) {
